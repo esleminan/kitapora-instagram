@@ -1,0 +1,97 @@
+"""Günlük paylaşım: python bot/main.py gonderi   (gönderi + aynı kitabın hikâyesi)
+                  python bot/main.py reels
+GitHub Actions içinde çalışır; görselleri depoya yükleyip herkese açık adresini Instagram'a verir."""
+import os
+import subprocess
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import requests
+
+import instagram
+from aciklama import aciklama
+from gorsel import gonderi, hikaye
+from reels import reels_video
+from tema import aktif_tema
+from urun import kapak_indir, kaydet, kitap_sec
+
+KOK = Path(__file__).resolve().parent.parent
+MEDYA = KOK / "medya"
+
+
+def git(*args):
+    return subprocess.run(["git", *args], cwd=KOK, check=True, capture_output=True, text=True).stdout.strip()
+
+
+def eski_medyayi_sil(gun=7):
+    sinir = time.time() - gun * 86400
+    for f in MEDYA.glob("*"):
+        if f.stat().st_mtime < sinir:
+            f.unlink()
+
+
+def yukle(dosyalar, mesaj):
+    """Dosyaları depoya gönderir ve her biri için herkese açık adres döndürür."""
+    git("add", "-A", "medya", "yayinlananlar.json")
+    git("commit", "-m", mesaj)
+    git("push")
+    sha = git("rev-parse", "HEAD")
+    depo = os.environ["GITHUB_REPOSITORY"]
+    adresler = [f"https://raw.githubusercontent.com/{depo}/{sha}/medya/{f.name}" for f in dosyalar]
+    for a in adresler:  # adres erişilebilir olana kadar bekle
+        for _ in range(30):
+            if requests.head(a, timeout=20).status_code == 200:
+                break
+            time.sleep(5)
+        else:
+            raise RuntimeError(f"Medya adresine ulaşılamadı: {a}")
+    return adresler
+
+
+def kaydi_gonder(mesaj):
+    git("add", "yayinlananlar.json")
+    git("commit", "-m", mesaj)
+    git("push")
+
+
+def calistir(tur):
+    MEDYA.mkdir(exist_ok=True)
+    eski_medyayi_sil()
+    u = kitap_sec()
+    print(f"Seçilen kitap: {u['ad']} ({u['kategori']})")
+    zaman = datetime.now(timezone(timedelta(hours=3))).strftime("%Y%m%d-%H%M")
+    tema = aktif_tema()
+    print("Tema:", tema)
+    kapak = kapak_indir(u["gorsel"])
+    g = gonderi(kapak, u["ad"], u["kategori"], tema=tema)
+    h = hikaye(g, tema)
+    metin = aciklama(u, tema)
+
+    if tur == "gonderi":
+        gp, hp = MEDYA / f"{zaman}-gonderi.jpg", MEDYA / f"{zaman}-hikaye.jpg"
+        g.save(gp, quality=92)
+        h.save(hp, quality=92)
+        g_url, h_url = yukle([gp, hp], f"Medya: {u['ad']}")
+        medya_id = instagram.gonderi(g_url, metin)
+        print("Gönderi yayınlandı:", medya_id)
+        kaydet(u, "gonderi", medya_id)
+        try:
+            print("Hikâye yayınlandı:", instagram.hikaye(h_url))
+        except Exception as e:  # hikâye hatası gönderiyi geri almaz
+            print("Hikâye yayınlanamadı:", e)
+    elif tur == "reels":
+        vp = MEDYA / f"{zaman}-reels.mp4"
+        reels_video(kapak, u["ad"], u["kategori"], vp, tema=tema)
+        (v_url,) = yukle([vp], f"Medya: {u['ad']} (Reels)")
+        medya_id = instagram.reels(v_url, metin)
+        print("Reels yayınlandı:", medya_id)
+        kaydet(u, "reels", medya_id)
+    else:
+        sys.exit("Kullanım: main.py gonderi|reels")
+    kaydi_gonder(f"Yayınlandı: {u['ad']} ({tur})")
+
+
+if __name__ == "__main__":
+    calistir(sys.argv[1] if len(sys.argv) > 1 else "gonderi")

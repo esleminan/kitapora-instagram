@@ -1,0 +1,51 @@
+name: Günlük Instagram paylaşımı
+
+on:
+  schedule:
+    - cron: "0 6 * * *"    # 09:00 TSİ  gönderi + hikâye
+    - cron: "0 11 * * *"   # 14:00 TSİ  gönderi + hikâye
+    - cron: "0 16 * * *"   # 19:00 TSİ  gönderi + hikâye
+    - cron: "0 18 * * *"   # 21:00 TSİ  Reels
+  workflow_dispatch:
+    inputs:
+      tur:
+        description: "gonderi veya reels"
+        default: gonderi
+        type: choice
+        options: [gonderi, reels]
+
+concurrency:
+  group: paylasim
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  paylas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Tür
+        id: tur
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "tur=${{ inputs.tur }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "0 18 * * *" ]; then
+            echo "tur=reels" >> "$GITHUB_OUTPUT"
+          else
+            echo "tur=gonderi" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Paylaş
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: |
+          git config user.name "kitapora-bot"
+          git config user.email "kitapora-bot@users.noreply.github.com"
+          python bot/main.py "${{ steps.tur.outputs.tur }}"

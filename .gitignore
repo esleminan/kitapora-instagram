@@ -1,0 +1,6 @@
+onizleme/
+__pycache__/
+*.pyc
+.env
+cover-*.png
+profil-resmi*.png
