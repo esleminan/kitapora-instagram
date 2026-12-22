@@ -83,9 +83,11 @@ def calistir(tur):
             print("Hikâye yayınlanamadı:", e)
     elif tur == "reels":
         vp = MEDYA / f"{zaman}-reels.mp4"
+        kp = MEDYA / f"{zaman}-reels-kapak.jpg"
         reels_video(kapak, u["ad"], u["kategori"], vp, tema=tema)
-        (v_url,) = yukle([vp], f"Medya: {u['ad']} (Reels)")
-        medya_id = instagram.reels(v_url, metin)
+        h.save(kp, quality=92)  # Reels kapağı: kitabın göründüğü tasarım
+        v_url, k_url = yukle([vp, kp], f"Medya: {u['ad']} (Reels)")
+        medya_id = instagram.reels(v_url, metin, kapak_url=k_url)
         print("Reels yayınlandı:", medya_id)
         kaydet(u, "reels", medya_id)
     else:

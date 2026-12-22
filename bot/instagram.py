@@ -68,7 +68,8 @@ def hikaye(gorsel_url):
     return _yayinla(kap)
 
 
-def reels(video_url, aciklama):
+def reels(video_url, aciklama, kapak_url=None):
+    ek = {"cover_url": kapak_url} if kapak_url else {}
     kap = _istek("POST", f"{_kullanici()}/media", video_url=video_url, caption=aciklama,
-                 media_type="REELS", share_to_feed="true")["id"]
+                 media_type="REELS", share_to_feed="true", **ek)["id"]
     return _yayinla(kap)
