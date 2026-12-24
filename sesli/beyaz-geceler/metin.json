@@ -1,0 +1,42 @@
+{
+ "baslik": "Beyaz Geceler",
+ "yazar": "Fyodor Dostoyevski",
+ "ses": "tr-TR-EmelNeural",
+ "hiz": "+4%",
+ "sahneler": [
+  {
+   "tur": "ikon",
+   "ikon": "fener",
+   "renk": "gece",
+   "metin": "Birkaç gece, bütün bir ömre yeter mi?"
+  },
+  {
+   "tur": "sehir",
+   "renk": "gece",
+   "kisi": "adam",
+   "metin": "Petersburg'da yalnız bir hayalperest. Şehri tanıyor ama şehirde kimse onu tanımıyor."
+  },
+  {
+   "tur": "sehir",
+   "renk": "gece",
+   "kisi": "iki",
+   "metin": "Bir gece kanal kenarında ağlayan genç bir kadınla karşılaşıyor: Nastenka."
+  },
+  {
+   "tur": "ikon",
+   "ikon": "kalp",
+   "renk": "bordo",
+   "metin": "Birbirlerine hikâyelerini anlatıyorlar. Her gece biraz daha yaklaşıyorlar."
+  },
+  {
+   "tur": "profil",
+   "ikon": "fener",
+   "renk": "gul",
+   "metin": "Dostoyevski, kısacık bir mutluluğun bile ne kadar büyük olabileceğini gösteriyor."
+  },
+  {
+   "tur": "kapanis",
+   "metin": "Beyaz Geceler, Fyodor Dostoyevski. Sen hiç böyle bir gece yaşadın mı? Yorumlara yaz. Bu kitabı okumak istersen, Kitapora'yı ziyaret et!"
+  }
+ ]
+}

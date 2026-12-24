@@ -1,0 +1,41 @@
+{
+ "baslik": "Martin Eden",
+ "yazar": "Jack London",
+ "ses": "tr-TR-EmelNeural",
+ "hiz": "+4%",
+ "sahneler": [
+  {
+   "tur": "ikon",
+   "ikon": "gemi",
+   "renk": "gece",
+   "metin": "Sevdiğin insana layık olmak için kendini baştan yaratır mıydın?"
+  },
+  {
+   "tur": "sehir",
+   "renk": "gun",
+   "kisi": "iki",
+   "metin": "Martin Eden yoksul bir denizci. Bir gün, bambaşka bir dünyadan gelen Ruth'la tanışıyor."
+  },
+  {
+   "tur": "ikon",
+   "ikon": "kitaplar",
+   "renk": "yesil",
+   "metin": "Ve okumaya başlıyor. Gece gündüz, neredeyse hiç uyumadan."
+  },
+  {
+   "tur": "pencere",
+   "renk": "gece",
+   "metin": "Yazar olmak istiyor. Yazıları geri çevriliyor, parası bitiyor ama vazgeçmiyor."
+  },
+  {
+   "tur": "profil",
+   "ikon": "kitaplar",
+   "renk": "gul",
+   "metin": "Jack London soruyor: Hayaline ulaştığında, hâlâ aynı insan olacak mısın?"
+  },
+  {
+   "tur": "kapanis",
+   "metin": "Martin Eden, Jack London. Sen hayalin için neleri göze alırdın? Yorumlara yaz. Bu kitabı okumak istersen, Kitapora'yı ziyaret et!"
+  }
+ ]
+}

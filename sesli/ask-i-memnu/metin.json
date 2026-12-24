@@ -1,0 +1,42 @@
+{
+ "baslik": "Aşk-ı Memnu",
+ "yazar": "Halit Ziya Uşaklıgil",
+ "ses": "tr-TR-EmelNeural",
+ "hiz": "+4%",
+ "sahneler": [
+  {
+   "tur": "ikon",
+   "ikon": "yali",
+   "renk": "gun",
+   "metin": "Boğaz'da görkemli bir yalı. Dışarıdan bakınca kusursuz bir hayat."
+  },
+  {
+   "tur": "pencere",
+   "renk": "krem",
+   "kisi": "kadin",
+   "metin": "Genç ve güzel Bihter, kendisinden yaşça büyük, zengin Adnan Bey'le evleniyor."
+  },
+  {
+   "tur": "sehir",
+   "renk": "gece",
+   "kisi": "iki",
+   "metin": "Ama aynı yalıda bir de Behlül var. Ve yasak bir duygu sessizce büyüyor."
+  },
+  {
+   "tur": "ikon",
+   "ikon": "kalp",
+   "renk": "bordo",
+   "metin": "Bakışlar, sırlar, kıskançlıklar. Yalının duvarları her şeyi görüyor."
+  },
+  {
+   "tur": "profil",
+   "ikon": "yali",
+   "renk": "gul",
+   "metin": "Halit Ziya, tutkunun ve yalnızlığın bir aileyi nasıl sarstığını ustalıkla anlatıyor."
+  },
+  {
+   "tur": "kapanis",
+   "metin": "Aşk-ı Memnu, Halit Ziya Uşaklıgil. Diziyi mi daha çok sevdin, romanı mı? Yorumlara yaz. Bu kitabı okumak istersen, Kitapora'yı ziyaret et!"
+  }
+ ]
+}

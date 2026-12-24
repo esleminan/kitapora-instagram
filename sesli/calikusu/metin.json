@@ -1,0 +1,42 @@
+{
+ "baslik": "Çalıkuşu",
+ "yazar": "Reşat Nuri Güntekin",
+ "ses": "tr-TR-EmelNeural",
+ "hiz": "+4%",
+ "sahneler": [
+  {
+   "tur": "ikon",
+   "ikon": "kafes",
+   "renk": "gun",
+   "metin": "Düğününe çok az kala her şeyi bırakıp gidebilir miydin? Feride gitti."
+  },
+  {
+   "tur": "pencere",
+   "renk": "krem",
+   "kisi": "kadin",
+   "metin": "Okulda ağaçlara tırmandığı için ona Çalıkuşu diyorlar. Neşeli, yaramaz ve çok gururlu."
+  },
+  {
+   "tur": "ikon",
+   "ikon": "mektup",
+   "renk": "bordo",
+   "metin": "Ama öğrendiği bir gerçek kalbini kırıyor. Kimseye haber vermeden yola çıkıyor."
+  },
+  {
+   "tur": "sehir",
+   "renk": "gun",
+   "tren": 1,
+   "metin": "Anadolu'da genç bir öğretmen olarak, köy köy, şehir şehir yeni bir hayat kuruyor."
+  },
+  {
+   "tur": "profil",
+   "ikon": "kafes",
+   "renk": "gul",
+   "metin": "Bu roman, kırılan bir kalbin nasıl güçlendiğini anlatıyor."
+  },
+  {
+   "tur": "kapanis",
+   "metin": "Çalıkuşu, Reşat Nuri Güntekin. Sen Feride'yi hangi sahneyle hatırlıyorsun? Yorumlara yaz. Bu kitabı okumak istersen, Kitapora'yı ziyaret et!"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "baslik": "Kuyucaklı Yusuf",
+ "yazar": "Sabahattin Ali",
+ "ses": "tr-TR-EmelNeural",
+ "hiz": "+4%",
+ "sahneler": [
+  {
+   "tur": "sehir",
+   "renk": "gece",
+   "kar": 1,
+   "kisi": "adam",
+   "metin": "Bir insan, büyüdüğü yerde hep yabancı kalabilir mi?"
+  },
+  {
+   "tur": "pencere",
+   "renk": "yesil",
+   "metin": "Yusuf daha çocukken, bir gecede anne ve babasını kaybediyor."
+  },
+  {
+   "tur": "sehir",
+   "renk": "gun",
+   "kisi": "adam",
+   "metin": "Onu bir kaymakam evlat ediniyor. Yeni bir ev, yeni bir kasaba: Edremit."
+  },
+  {
+   "tur": "ikon",
+   "ikon": "kalp",
+   "renk": "bordo",
+   "metin": "Yusuf az konuşuyor, ama sevdiklerini korumak için her şeyi göze alıyor. En çok da Muazzez'i."
+  },
+  {
+   "tur": "kalabalik",
+   "renk": "krem",
+   "metin": "Sabahattin Ali, küçük bir kasabada gücün ve paranın insanları nasıl ezdiğini anlatıyor."
+  },
+  {
+   "tur": "kapanis",
+   "metin": "Kuyucaklı Yusuf, Sabahattin Ali. Peki sen okudun mu? Yorumlara yaz. Bu kitabı okumak istersen, Kitapora'yı ziyaret et!"
+  }
+ ]
+}

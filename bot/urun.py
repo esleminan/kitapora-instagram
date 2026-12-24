@@ -40,7 +40,7 @@ def yayinlananlar() -> list[dict]:
     return []
 
 
-def kaydet(urun: dict, tur: str, medya_id: str) -> None:
+def kaydet(urun: dict, tur: str, medya_id: str, **ek) -> None:
     from datetime import datetime, timezone
 
     kayit = yayinlananlar()
@@ -50,6 +50,7 @@ def kaydet(urun: dict, tur: str, medya_id: str) -> None:
         "tur": tur,
         "medya_id": medya_id,
         "tarih": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        **ek,
     })
     DURUM.write_text(json.dumps(kayit, ensure_ascii=False, indent=1), encoding="utf-8")
 

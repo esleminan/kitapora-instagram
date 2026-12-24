@@ -4,15 +4,16 @@ on:
   schedule:
     - cron: "0 6 * * *"    # 09:00 TSİ  gönderi + hikâye
     - cron: "0 11 * * *"   # 14:00 TSİ  gönderi + hikâye
+    - cron: "0 14 * * *"   # 17:00 TSİ  sesli Reels (kitap tanıtımı)
     - cron: "0 16 * * *"   # 19:00 TSİ  gönderi + hikâye
     - cron: "0 18 * * *"   # 21:00 TSİ  Reels
   workflow_dispatch:
     inputs:
       tur:
-        description: "gonderi veya reels"
+        description: "gonderi, reels, sesli (sesli-deneme: üretir, paylaşmaz)"
         default: gonderi
         type: choice
-        options: [gonderi, reels]
+        options: [gonderi, reels, sesli, sesli-deneme]
 
 concurrency:
   group: paylasim
@@ -38,9 +39,14 @@ jobs:
             echo "tur=${{ inputs.tur }}" >> "$GITHUB_OUTPUT"
           elif [ "${{ github.event.schedule }}" = "0 18 * * *" ]; then
             echo "tur=reels" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "0 14 * * *" ]; then
+            echo "tur=sesli" >> "$GITHUB_OUTPUT"
           else
             echo "tur=gonderi" >> "$GITHUB_OUTPUT"
           fi
+      - name: Sesli Reels yazı tipleri
+        if: startsWith(steps.tur.outputs.tur, 'sesli')
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-courier-prime fonts-liberation fonts-open-sans
       - name: Paylaş
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -49,3 +55,10 @@ jobs:
           git config user.name "kitapora-bot"
           git config user.email "kitapora-bot@users.noreply.github.com"
           python bot/main.py "${{ steps.tur.outputs.tur }}"
+      - name: Deneme videosunu sakla
+        if: steps.tur.outputs.tur == 'sesli-deneme'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sesli-deneme
+          path: medya/*-sesli*
+          retention-days: 3

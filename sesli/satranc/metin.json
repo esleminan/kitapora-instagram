@@ -1,0 +1,40 @@
+{
+ "baslik": "Satranç",
+ "yazar": "Stefan Zweig",
+ "ses": "tr-TR-EmelNeural",
+ "hiz": "+4%",
+ "sahneler": [
+  {
+   "tur": "ikon",
+   "ikon": "satranc",
+   "renk": "bordo",
+   "metin": "Bir insanı hayatta tutan şey, bir satranç kitabı olabilir mi?"
+  },
+  {
+   "tur": "ikon",
+   "ikon": "gemi",
+   "renk": "gece",
+   "metin": "New York'tan Buenos Aires'e giden bir gemi. Yolcular arasında dünya satranç şampiyonu da var."
+  },
+  {
+   "tur": "kalabalik",
+   "renk": "gri",
+   "metin": "Kimse onu yenemiyor. Ta ki kalabalığın içinden sessiz bir yabancı söze karışana kadar."
+  },
+  {
+   "tur": "pencere",
+   "renk": "yesil",
+   "metin": "Bu adam satrancı bir masada değil, bomboş bir odada, tek başına öğrenmiş."
+  },
+  {
+   "tur": "profil",
+   "ikon": "satranc",
+   "renk": "gul",
+   "metin": "Zweig, yalnızlığın insan zihnine neler yapabileceğini incecik bir kitapta anlatıyor."
+  },
+  {
+   "tur": "kapanis",
+   "metin": "Satranç, Stefan Zweig. Sen olsan aklını nasıl korurdun? Yorumlara yaz. Bu kitabı okumak istersen, Kitapora'yı ziyaret et!"
+  }
+ ]
+}

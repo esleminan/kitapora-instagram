@@ -1,0 +1,40 @@
+{
+ "baslik": "Saatleri Ayarlama Enstitüsü",
+ "yazar": "Ahmet Hamdi Tanpınar",
+ "ses": "tr-TR-EmelNeural",
+ "hiz": "+4%",
+ "sahneler": [
+  {
+   "tur": "ikon",
+   "ikon": "saat",
+   "renk": "yesil",
+   "metin": "Bütün şehrin saatlerini ayarlamak için kurulan bir enstitü düşün."
+  },
+  {
+   "tur": "pencere",
+   "renk": "krem",
+   "metin": "Hayri İrdal, saatlerle büyümüş, hayatta pek tutunamamış bir adam."
+  },
+  {
+   "tur": "sehir",
+   "renk": "gun",
+   "kisi": "adamlar",
+   "metin": "Sonra Halit Ayarcı'yla tanışıyor ve akıl almaz bir iş kuruluyor."
+  },
+  {
+   "tur": "kalabalik",
+   "renk": "gri",
+   "metin": "Enstitü büyüyor, çalışanlar artıyor. Peki tam olarak ne iş yapıyorlar?"
+  },
+  {
+   "tur": "profil",
+   "ikon": "saat",
+   "renk": "gul",
+   "metin": "Tanpınar, eskiyle yeni arasında kalan bir toplumu güldürerek anlatıyor."
+  },
+  {
+   "tur": "kapanis",
+   "metin": "Saatleri Ayarlama Enstitüsü, Ahmet Hamdi Tanpınar. Sence saatimiz bugün doğru mu? Yorumlara yaz. Bu kitabı okumak istersen, Kitapora'yı ziyaret et!"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "baslik": "Suç ve Ceza",
+ "yazar": "Fyodor Dostoyevski",
+ "ses": "tr-TR-EmelNeural",
+ "hiz": "+4%",
+ "sahneler": [
+  {
+   "tur": "ikon",
+   "ikon": "terazi",
+   "renk": "bordo",
+   "metin": "Bir insan, kendi vicdanından kaçabilir mi?"
+  },
+  {
+   "tur": "sehir",
+   "renk": "gri",
+   "kisi": "adam",
+   "metin": "Petersburg'da yoksul bir genç: Raskolnikov. Okulunu bırakmış, küçücük bir odada yaşıyor."
+  },
+  {
+   "tur": "profil",
+   "ikon": "terazi",
+   "renk": "yesil",
+   "metin": "Aklında tehlikeli bir fikir var. Bazı insanların kuralların üstünde olduğuna inanıyor."
+  },
+  {
+   "tur": "pencere",
+   "renk": "gece",
+   "metin": "Bu fikir onu geri dönüşü olmayan bir suça götürüyor. Asıl hikâye de orada başlıyor."
+  },
+  {
+   "tur": "kalabalik",
+   "renk": "gri",
+   "metin": "Çünkü Dostoyevski'ye göre en ağır ceza, insanın kendi içinde yaşadığıdır."
+  },
+  {
+   "tur": "kapanis",
+   "metin": "Suç ve Ceza, Fyodor Dostoyevski. Sen Raskolnikov'u anlayabildin mi? Yorumlara yaz. Bu kitabı okumak istersen, Kitapora'yı ziyaret et!"
+  }
+ ]
+}

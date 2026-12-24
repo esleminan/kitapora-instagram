@@ -1,0 +1,41 @@
+{
+ "baslik": "Küçük Prens",
+ "yazar": "Antoine de Saint-Exupéry",
+ "ses": "tr-TR-EmelNeural",
+ "hiz": "+4%",
+ "sahneler": [
+  {
+   "tur": "ikon",
+   "ikon": "gezegen",
+   "renk": "gece",
+   "metin": "Küçücük bir gezegende tek bir gül. Onu özel yapan ne olabilir?"
+  },
+  {
+   "tur": "ikon",
+   "ikon": "gezegen",
+   "renk": "gun",
+   "metin": "Uçağı bozulan bir pilot, çölün ortasında küçük bir çocukla tanışıyor."
+  },
+  {
+   "tur": "profil",
+   "ikon": "gezegen",
+   "renk": "yesil",
+   "metin": "Çocuk başka bir gezegenden gelmiş. Durmadan soru soruyor ve hiçbirinden vazgeçmiyor."
+  },
+  {
+   "tur": "kalabalik",
+   "renk": "gri",
+   "metin": "Yolda karşılaştığı büyükler ise hep çok meşgul. Sayılarla, işlerle, kendileriyle."
+  },
+  {
+   "tur": "ikon",
+   "ikon": "kalp",
+   "renk": "bordo",
+   "metin": "Bu kitap her yaşta başka bir şey söylüyor. Çünkü bir zamanlar hepimiz çocuktuk."
+  },
+  {
+   "tur": "kapanis",
+   "metin": "Küçük Prens, Antoine de Saint-Exupéry. Senin gülün kim? Yorumlara yaz. Bu kitabı okumak istersen, Kitapora'yı ziyaret et!"
+  }
+ ]
+}

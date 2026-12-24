@@ -1,0 +1,41 @@
+{
+ "baslik": "1984",
+ "yazar": "George Orwell",
+ "ses": "tr-TR-EmelNeural",
+ "hiz": "+4%",
+ "sahneler": [
+  {
+   "tur": "ikon",
+   "ikon": "goz",
+   "renk": "gri",
+   "metin": "Düşüncelerin bile suç sayıldığı bir dünyada yaşayabilir miydin?"
+  },
+  {
+   "tur": "sehir",
+   "renk": "gri",
+   "kisi": "adam",
+   "metin": "Winston Smith'in yaşadığı ülkede, Büyük Birader herkesi izliyor."
+  },
+  {
+   "tur": "ikon",
+   "ikon": "kitaplar",
+   "renk": "bordo",
+   "metin": "Onun işi, eski haberleri değiştirmek. Yani geçmişi her gün yeniden yazmak."
+  },
+  {
+   "tur": "pencere",
+   "renk": "yesil",
+   "metin": "Bir gün gizlice bir günlük tutmaya başlıyor. Bu küçük defter, onun ilk isyanı."
+  },
+  {
+   "tur": "profil",
+   "ikon": "goz",
+   "renk": "gul",
+   "metin": "Orwell yıllar öncesinden soruyor: Gerçeği kim belirler?"
+  },
+  {
+   "tur": "kapanis",
+   "metin": "1984, George Orwell. Sence bugün ne kadar izleniyoruz? Yorumlara yaz. Bu kitabı okumak istersen, Kitapora'yı ziyaret et!"
+  }
+ ]
+}

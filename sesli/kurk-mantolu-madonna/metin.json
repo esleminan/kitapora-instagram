@@ -1,0 +1,15 @@
+{
+ "baslik": "Kürk Mantolu Madonna",
+ "yazar": "Sabahattin Ali",
+ "ses": "tr-TR-EmelNeural",
+ "hiz": "+4%",
+ "sahneler": [
+  {"tur": "giris", "metin": "Bir tabloya âşık olabilir misin? Raif Efendi oldu."},
+  {"tur": "ofis", "metin": "Ankara'da, kimsenin dönüp bakmadığı sessiz bir memur. Herkes onu sıradan sanıyor."},
+  {"tur": "defter", "metin": "Ta ki siyah kaplı bir defter açılana kadar. İçinde yıllardır sakladığı bir sır var."},
+  {"tur": "berlin", "metin": "Yıllar önce, genç Raif Berlin'e gönderilir. Bir sergide, kürk mantolu bir kadının portresiyle karşılaşır ve gözlerini ondan alamaz."},
+  {"tur": "maria", "metin": "Sonra tablodaki kadınla tanışır: Maria Puder. Özgür, gururlu ve en az onun kadar yalnız."},
+  {"tur": "fikir", "metin": "Bu roman yalnızca bir aşkı anlatmıyor. Yanından geçip gittiğimiz insanların içinde, koca bir dünya olabileceğini hatırlatıyor."},
+  {"tur": "kapanis", "metin": "Kürk Mantolu Madonna, Sabahattin Ali. Peki sen okudun mu? Yorumlara yaz. Bu kitabı okumak istersen, Kitapora'yı ziyaret et!"}
+ ]
+}

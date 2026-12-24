@@ -1,0 +1,40 @@
+{
+ "baslik": "Dönüşüm",
+ "yazar": "Franz Kafka",
+ "ses": "tr-TR-EmelNeural",
+ "hiz": "+4%",
+ "sahneler": [
+  {
+   "tur": "ikon",
+   "ikon": "bocek",
+   "renk": "krem",
+   "metin": "Bir sabah uyandın ve artık insan değilsin. İlk ne düşünürdün?"
+  },
+  {
+   "tur": "ikon",
+   "ikon": "saat",
+   "renk": "bordo",
+   "metin": "Gregor Samsa dev bir böceğe dönüştüğünde, ilk derdi işe geç kalmak oluyor."
+  },
+  {
+   "tur": "pencere",
+   "renk": "yesil",
+   "metin": "Odasının kapısı kapalı. Dışarıda ailesi, içeride tanınmaz hâle gelmiş bir evlat."
+  },
+  {
+   "tur": "kalabalik",
+   "renk": "gri",
+   "metin": "Yıllarca herkes için çalışan biri, artık çalışamayınca ne olur?"
+  },
+  {
+   "tur": "profil",
+   "ikon": "bocek",
+   "renk": "gul",
+   "metin": "Kafka aslında bir böceği değil, işe yaramadığı gün yalnız kalan insanı anlatıyor."
+  },
+  {
+   "tur": "kapanis",
+   "metin": "Dönüşüm, Franz Kafka. Peki sen okudun mu? Yorumlara yaz. Bu kitabı okumak istersen, Kitapora'yı ziyaret et!"
+  }
+ ]
+}

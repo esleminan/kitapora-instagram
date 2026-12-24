@@ -1,0 +1,41 @@
+{
+ "baslik": "İçimizdeki Şeytan",
+ "yazar": "Sabahattin Ali",
+ "ses": "tr-TR-EmelNeural",
+ "hiz": "+4%",
+ "sahneler": [
+  {
+   "tur": "profil",
+   "ikon": "goz",
+   "renk": "bordo",
+   "metin": "Yaptığın hataların suçlusu gerçekten içindeki şeytan mı?"
+  },
+  {
+   "tur": "ikon",
+   "ikon": "gemi",
+   "renk": "gun",
+   "metin": "İstanbul'da bir vapur. Ömer, daha önce hiç görmediği bir kıza ilk bakışta vuruluyor: Macide."
+  },
+  {
+   "tur": "sehir",
+   "renk": "gece",
+   "kisi": "iki",
+   "metin": "İkisi de genç, ikisi de kalabalık bir şehirde yalnız."
+  },
+  {
+   "tur": "kalabalik",
+   "renk": "gri",
+   "metin": "Ama Ömer iradesine söz geçiremiyor. Her yanlışında, içindeki şeytanı suçluyor."
+  },
+  {
+   "tur": "profil",
+   "ikon": "kalp",
+   "renk": "gul",
+   "metin": "Sabahattin Ali, kendimize söylediğimiz bahaneleri yüzümüze tutuyor."
+  },
+  {
+   "tur": "kapanis",
+   "metin": "İçimizdeki Şeytan, Sabahattin Ali. Sence şeytan gerçekten içimizde mi? Yorumlara yaz. Bu kitabı okumak istersen, Kitapora'yı ziyaret et!"
+  }
+ ]
+}

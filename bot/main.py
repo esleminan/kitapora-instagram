@@ -1,5 +1,6 @@
 """Günlük paylaşım: python bot/main.py gonderi   (gönderi + aynı kitabın hikâyesi)
                   python bot/main.py reels
+                  python bot/main.py sesli     (konuşmalı kitap tanıtımı, sesli/kuyruk.json sırasıyla)
 GitHub Actions içinde çalışır; görselleri depoya yükleyip herkese açık adresini Instagram'a verir."""
 import os
 import subprocess
@@ -56,7 +57,38 @@ def kaydi_gonder(mesaj):
     git("push")
 
 
+def sesli_calistir(deneme=False):
+    import tempfile
+
+    from sesli import SESLI, siradaki
+    from sesli_video import sesli_reels
+
+    MEDYA.mkdir(exist_ok=True)
+    eski_medyayi_sil()
+    k, u, kalan = siradaki()
+    print(f"Sesli Reels: {k['ad']} ({u['id']}), kuyrukta kalan: {kalan}")
+    zaman = datetime.now(timezone(timedelta(hours=3))).strftime("%Y%m%d-%H%M")
+    vp, kp = MEDYA / f"{zaman}-sesli.mp4", MEDYA / f"{zaman}-sesli-kapak.jpg"
+    with tempfile.TemporaryDirectory() as g:
+        kapak = Path(g) / "kapak.png"
+        kapak_indir(u["gorsel"]).save(kapak)
+        sesli_reels(SESLI / k["klasor"], kapak, vp, kp)
+    metin = k["soru"] + "\n\n" + aciklama(u, aktif_tema())
+    if deneme:  # yalnızca üretir; depoya ve Instagram'a hiçbir şey gitmez
+        print(metin)
+        return
+    v_url, k_url = yukle([vp, kp], f"Medya: {u['ad']} (sesli Reels)")
+    medya_id = instagram.reels(v_url, metin, kapak_url=k_url)
+    print("Sesli Reels yayınlandı:", medya_id)
+    kaydet(u, "sesli", medya_id, sesli=k["klasor"])
+    kaydi_gonder(f"Yayınlandı: {u['ad']} (sesli)")
+
+
 def calistir(tur):
+    if tur == "sesli":
+        return sesli_calistir()
+    if tur == "sesli-deneme":
+        return sesli_calistir(deneme=True)
     MEDYA.mkdir(exist_ok=True)
     eski_medyayi_sil()
     u = kitap_sec()
@@ -91,7 +123,7 @@ def calistir(tur):
         print("Reels yayınlandı:", medya_id)
         kaydet(u, "reels", medya_id)
     else:
-        sys.exit("Kullanım: main.py gonderi|reels")
+        sys.exit("Kullanım: main.py gonderi|reels|sesli|sesli-deneme")
     kaydi_gonder(f"Yayınlandı: {u['ad']} ({tur})")
 
 

@@ -6,12 +6,15 @@ Her gün GitHub'da kendi kendine çalışır (bilgisayarın açık olması gerek
 |---|---|
 | 09:00 | Gönderi + aynı kitabın hikâyesi |
 | 14:00 | Gönderi + hikâye |
+| 17:00 | Sesli Reels (konuşmalı kitap tanıtımı, yaklaşık 45 saniye) |
 | 19:00 | Gönderi + hikâye |
 | 21:00 | Reels (10 saniyelik, konfetili ve müzikli animasyon) |
 
 19 Aralık – 1 Ocak arası yılbaşı teması kendiliğinden devreye girer.
 Kitaplar kitapora.com'dan rastgele seçilir: stokta olan, görseli ve açıklaması bulunan kitaplar. Aynı kitap iki kez paylaşılmaz; yayınlananlar `yayinlananlar.json` dosyasında tutulur.
 GitHub'ın zamanlayıcısı paylaşımları 5–30 dakika geciktirebilir.
+
+Sesli Reels rastgele değildir: `sesli/kuyruk.json` sırasıyla ilerler. Her kitabın metni, ses dosyaları ve kelime zamanları `sesli/<kitap>/` içindedir. Kuyruk bitince o saatteki çalışma hata verir ve GitHub e-posta gönderir; yeni kitap eklemek gerekir.
 
 ## 1. Meta erişim anahtarı (tamamlandı)
 

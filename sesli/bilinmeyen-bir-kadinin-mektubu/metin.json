@@ -1,0 +1,41 @@
+{
+ "baslik": "Bilinmeyen Bir Kadının Mektubu",
+ "yazar": "Stefan Zweig",
+ "ses": "tr-TR-EmelNeural",
+ "hiz": "+4%",
+ "sahneler": [
+  {
+   "tur": "ikon",
+   "ikon": "mektup",
+   "renk": "bordo",
+   "metin": "Seni yıllarca seven birini, hiç fark etmemiş olabilir misin?"
+  },
+  {
+   "tur": "pencere",
+   "renk": "yesil",
+   "metin": "Viyana'da ünlü bir yazar, bir gün kalın bir mektup alıyor. Üzerinde gönderenin adı yok."
+  },
+  {
+   "tur": "pencere",
+   "renk": "gece",
+   "kisi": "kadin",
+   "metin": "Mektubu yazan kadın, onu daha çocukken sevmeye başlamış."
+  },
+  {
+   "tur": "kalabalik",
+   "renk": "krem",
+   "kisi": "kadin",
+   "metin": "Defalarca karşılaşmışlar. Ama adam onu hiçbirinde tanımamış."
+  },
+  {
+   "tur": "profil",
+   "ikon": "mektup",
+   "renk": "gul",
+   "metin": "Zweig, karşılık beklemeyen bir sevginin ne kadar ağır olabileceğini anlatıyor."
+  },
+  {
+   "tur": "kapanis",
+   "metin": "Bilinmeyen Bir Kadının Mektubu, Stefan Zweig. Sen bu mektubu alsan ne hissederdin? Yorumlara yaz. Bu kitabı okumak istersen, Kitapora'yı ziyaret et!"
+  }
+ ]
+}
