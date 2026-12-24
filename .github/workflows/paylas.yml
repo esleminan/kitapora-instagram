@@ -3,6 +3,7 @@ name: Günlük Instagram paylaşımı
 on:
   schedule:
     - cron: "0 6 * * *"    # 09:00 TSİ  gönderi + hikâye
+    - cron: "0 9 * * *"    # 12:00 TSİ  mesaj serisi (Kitabın Sana Mesaj Atsaydı)
     - cron: "0 11 * * *"   # 14:00 TSİ  gönderi + hikâye
     - cron: "0 14 * * *"   # 17:00 TSİ  sesli Reels (kitap tanıtımı)
     - cron: "0 16 * * *"   # 19:00 TSİ  gönderi + hikâye
@@ -10,10 +11,10 @@ on:
   workflow_dispatch:
     inputs:
       tur:
-        description: "gonderi, reels, sesli (sesli-deneme: üretir, paylaşmaz)"
+        description: "gonderi, reels, sesli, mesaj (sesli-deneme: üretir, paylaşmaz)"
         default: gonderi
         type: choice
-        options: [gonderi, reels, sesli, sesli-deneme]
+        options: [gonderi, reels, sesli, mesaj, sesli-deneme]
 
 concurrency:
   group: paylasim
@@ -41,11 +42,13 @@ jobs:
             echo "tur=reels" >> "$GITHUB_OUTPUT"
           elif [ "${{ github.event.schedule }}" = "0 14 * * *" ]; then
             echo "tur=sesli" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "0 9 * * *" ]; then
+            echo "tur=mesaj" >> "$GITHUB_OUTPUT"
           else
             echo "tur=gonderi" >> "$GITHUB_OUTPUT"
           fi
-      - name: Sesli Reels yazı tipleri
-        if: startsWith(steps.tur.outputs.tur, 'sesli')
+      - name: Sesli Reels ve mesaj serisi yazı tipleri
+        if: startsWith(steps.tur.outputs.tur, 'sesli') || steps.tur.outputs.tur == 'mesaj'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-courier-prime fonts-liberation fonts-open-sans
       - name: Paylaş
         env:

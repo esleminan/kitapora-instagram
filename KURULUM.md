@@ -5,6 +5,7 @@ Her gün GitHub'da kendi kendine çalışır (bilgisayarın açık olması gerek
 | Saat (TSİ) | Paylaşım |
 |---|---|
 | 09:00 | Gönderi + aynı kitabın hikâyesi |
+| 12:00 | "Kitabın Sana Mesaj Atsaydı" serisi (sohbet videosu, yaklaşık 30 saniye) |
 | 14:00 | Gönderi + hikâye |
 | 17:00 | Sesli Reels (konuşmalı kitap tanıtımı, yaklaşık 45 saniye) |
 | 19:00 | Gönderi + hikâye |
@@ -15,6 +16,8 @@ Kitaplar kitapora.com'dan rastgele seçilir: stokta olan, görseli ve açıklama
 GitHub'ın zamanlayıcısı paylaşımları 5–30 dakika geciktirebilir.
 
 Sesli Reels rastgele değildir: `sesli/kuyruk.json` sırasıyla ilerler. Her kitabın metni, ses dosyaları ve kelime zamanları `sesli/<kitap>/` içindedir. Kuyruk bitince o saatteki çalışma hata verir ve GitHub e-posta gönderir; yeni kitap eklemek gerekir.
+
+Mesaj serisi `mesaj/NN.json` numara sırasıyla ilerler: bir gün Bilinmeyen Numara, bir gün grup sohbeti. Bölümler bitince çalışma hata verir; yeni numaralı dosya eklemek yeterlidir. Paylaşmadan denemek için GitHub'da "Mesaj serisi denemesi" akışı çalıştırılır.
 
 ## 1. Meta erişim anahtarı (tamamlandı)
 
