@@ -39,6 +39,25 @@ YILBASI_TESVIK = ("Yeni yıla bu kitapla girmek ya da sevdiklerinize hediye etme
                   "kitabı profildeki bağlantıdan sipariş edebilirsiniz.")
 
 
+def tl(fiyat) -> str:
+    """725.76 -> '725,76 TL', 2461.97 -> '2.461,97 TL'"""
+    return f"{float(fiyat):,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") + " TL"
+
+
+def detaylar(u: dict) -> str:
+    satirlar = ["Ürün detayları"]
+    if u.get("yazar"):
+        satirlar.append(f"Yazar: {u['yazar']}")
+    if u.get("yayinevi"):
+        satirlar.append(f"Yayınevi: {u['yayinevi']}")
+    try:
+        if float(u.get("fiyat") or 0) > 0:
+            satirlar.append(f"Fiyat: {tl(u['fiyat'])}")
+    except (TypeError, ValueError):
+        pass
+    return "\n".join(satirlar) if len(satirlar) > 1 else ""
+
+
 def aciklama(u: dict, tema: str = "normal") -> str:
     bas = u["ad"] + (f", {u['yazar']}" if u.get("yazar") else "")
     ozet = " ".join(cumleler(u["temiz"])[:2])
@@ -52,11 +71,12 @@ def aciklama(u: dict, tema: str = "normal") -> str:
         etiketler.append("#" + kitap)
     if tema == "yilbasi":
         etiketler += ["#yilbasihediyesi", "#yeniyil"]
-    return "\n\n".join([
+    return "\n\n".join(b for b in [
         bas,
         ozet,
+        detaylar(u),
         YILBASI_TESVIK if tema == "yilbasi" else TESVIK.get(kat, TESVIK["Diğer Kitaplar"]),
         "Yeni üyelere özel: ilk üyelikte %10 indirim, tüm kategorilerde geçerli.",
         "Sipariş için profildeki bağlantıya tıklayın: kitapora.com",
         " ".join(etiketler),
-    ])
+    ] if b)
