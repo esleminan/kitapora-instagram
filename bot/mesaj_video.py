@@ -152,7 +152,7 @@ def telefon(b, klasor, o, t):
         sag = x[3] == "sen"; w0 = e.width
         if abs(p - 1) > .004: e = e.resize((max(1, int(e.width * (.6 + .4 * p))), max(1, int(e.height * (.6 + .4 * p)))), Image.BILINEAR)
         px, py = (AG - 22 - e.width if sag else sol), int(yy - kay)
-        if uye and not sag and (sira == 0 or o[sira - 1][3] != x[3]) and -80 < py < AYK:
+        if uye and not sag and (sira == 0 or o[sira - 1][3] != x[3]) and -78 < py < AYK:
             r = avatar(str(Path(klasor) / f"kapak-{x[3]}.png"), tuple(uye[x[3]]["renk"])); a.alpha_composite(r, (12, max(0, py)), (0, max(0, -py)))
         if py < AYK and py + e.height > 0: a.alpha_composite(e, (px, max(0, py)), (0, max(0, -py)))
     im.paste(a, (AX - TX, AY - TY)); return im
