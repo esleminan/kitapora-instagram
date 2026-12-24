@@ -26,7 +26,11 @@ def _font(*yollar):
     raise RuntimeError(f"Yazı tipi bulunamadı: {yollar}")
 
 U = "/usr/share/fonts/truetype/"
-DAKTILO = _font(U + "courier-prime/Courier Prime Bold.ttf", U + "courier-prime/CourierPrime-Bold.ttf", U + "liberation/LiberationMono-Bold.ttf", "C:/Windows/Fonts/courbd.ttf")
+# Courier Prime paketinin kurulduğu klasör dağıtıma göre değişiyor: adından bul
+_prime = sorted(str(p) for p in Path("/usr/share/fonts").rglob("*") if p.suffix.lower() in (".ttf", ".otf")
+                and p.stem.lower().replace(" ", "").replace("-", "").replace("_", "") == "courierprimebold")
+DAKTILO = _font(*_prime, "C:/Windows/Fonts/courbd.ttf", U + "liberation/LiberationMono-Bold.ttf")
+print("Daktilo yazı tipi:", DAKTILO) if __name__ == "sesli_video" and os.environ.get("GITHUB_ACTIONS") else None
 DUZ = _font(U + "open-sans/OpenSans-Bold.ttf", U + "dejavu/DejaVuSans-Bold.ttf", "C:/Windows/Fonts/segoeuib.ttf")
 MUREKKEP, GUL, KREM, BORDO = (28, 21, 25), (226, 166, 160), (250, 238, 224), (84, 26, 42)
 KOYUGUL, ALTIN, TURUNCU, TEN = (196, 124, 122), (206, 160, 84), (242, 140, 40), (246, 216, 196)
