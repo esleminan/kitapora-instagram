@@ -1,0 +1,103 @@
+{
+ "baslik": "Gece Nöbeti",
+ "kanca": "Gece kitaplığından ses gelirse açma.",
+ "saat": "02:58",
+ "ruh": "gergin",
+ "zemin": [
+  [
+   112,
+   36,
+   54
+  ],
+  [
+   44,
+   16,
+   28
+  ]
+ ],
+ "cagri": "Gece hangisini okuyabilirsin?",
+ "kisi": "Gece Nöbeti",
+ "uyeler": {
+  "dracula": {
+   "ad": "Dracula",
+   "yazar": "Bram Stoker",
+   "urun": "dracula-9786053758303",
+   "renk": [
+    0,
+    118,
+    138
+   ]
+  },
+  "dorian": {
+   "ad": "Dorian Gray'in Portresi",
+   "yazar": "Oscar Wilde",
+   "urun": "dorian-gray-in-portresi-9786051717906",
+   "ara": "Dorian Gray",
+   "renk": [
+    176,
+    84,
+    22
+   ]
+  },
+  "frank": {
+   "ad": "Frankenstein",
+   "yazar": "Mary Shelley",
+   "urun": "frankenstein-9786052022306",
+   "renk": [
+    46,
+    132,
+    62
+   ]
+  },
+  "jekyll": {
+   "ad": "Dr. Jekyll ve Mr. Hyde",
+   "yazar": "Robert Louis Stevenson",
+   "urun": "dr-jekyll-ve-mr-hyde-9786059366106",
+   "renk": [
+    168,
+    38,
+    66
+   ]
+  }
+ },
+ "mesajlar": [
+  [
+   "dracula",
+   "İyi geceler. Benim günüm yeni başladı."
+  ],
+  [
+   "dorian",
+   "Ben uyuyayım, cildime iyi geliyor."
+  ],
+  [
+   "frank",
+   "Sen zaten yaşlanmıyorsun ki."
+  ],
+  [
+   "dorian",
+   "Tablonun yanında konuşmayalım bunu."
+  ],
+  [
+   "jekyll",
+   "Ben bu gece gelmiyorum."
+  ],
+  [
+   "jekyll",
+   "Geliyorum."
+  ],
+  [
+   "dracula",
+   "Siz tam olarak kaç kişisiniz?"
+  ],
+  [
+   "sen",
+   "Ben sizi gece okuyamam, korkarım"
+  ],
+  [
+   "dracula",
+   "Sen kapağı arala yeter. Davetsiz giremiyorum."
+  ]
+ ],
+ "bolum": 10,
+ "aciklama": "Saat 02.58 ve kitaplıktan sesler geliyor. 🦇\n\nGece tek başına hangisini okuyabilirsin? 👇\n\n📖 Dracula, Dorian Gray'in Portresi, Frankenstein, Dr. Jekyll ve Mr. Hyde\n🛒 kitapora.com'da, bağlantı profilde.\n\nKitabın Sana Mesaj Atsaydı | Bölüm 10\n\n#kitapora #kitabınsanamesajatsaydı #dracula #frankenstein #doriangray #korkuromanı #kitapmizahı #kitapönerisi #kitapkurdu #bookstagramturkey"
+}

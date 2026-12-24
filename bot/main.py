@@ -1,5 +1,6 @@
 """Günlük paylaşım: python bot/main.py gonderi   (gönderi + aynı kitabın hikâyesi)
                   python bot/main.py reels
+                  python bot/main.py mesaj     ("Kitabın Sana Mesaj Atsaydı", mesaj/NN.json sırasıyla)
                   python bot/main.py sesli     (konuşmalı kitap tanıtımı, sesli/kuyruk.json sırasıyla)
 GitHub Actions içinde çalışır; görselleri depoya yükleyip herkese açık adresini Instagram'a verir."""
 import os
@@ -84,7 +85,42 @@ def sesli_calistir(deneme=False):
     kaydi_gonder(f"Yayınlandı: {u['ad']} (sesli)")
 
 
+def mesaj_calistir(deneme=None):
+    """Sohbet serisi. deneme: bölüm numarası verilirse yalnızca üretir, hiçbir yere göndermez."""
+    import tempfile
+
+    from mesaj import bolum, kapaklari_indir, siradaki
+    from mesaj_video import mesaj_reels
+
+    MEDYA.mkdir(exist_ok=True)
+    zaman = datetime.now(timezone(timedelta(hours=3))).strftime("%Y%m%d-%H%M")
+    with tempfile.TemporaryDirectory() as g:
+        if deneme:
+            b, kalan = bolum(deneme), "-"
+            if not kapaklari_indir(b, g):
+                sys.exit("Kapak bulunamadı")
+            zaman = f"bolum-{b['bolum']:02}"
+        else:
+            eski_medyayi_sil()
+            b, kalan = siradaki(g)
+        print(f"Mesaj serisi bölüm {b['bolum']}: {b['baslik']}, kalan: {kalan}")
+        vp, kp = MEDYA / f"{zaman}-mesaj.mp4", MEDYA / f"{zaman}-mesaj-kapak.jpg"
+        mesaj_reels(b, g, vp, kp)
+    if deneme:
+        print(b["aciklama"])
+        return
+    v_url, k_url = yukle([vp, kp], f"Medya: Mesaj serisi {b['bolum']}")
+    medya_id = instagram.reels(v_url, b["aciklama"], kapak_url=k_url)
+    print("Mesaj serisi yayınlandı:", medya_id)
+    kaydet({"id": f"mesaj-{b['bolum']:02}", "ad": b["baslik"]}, "mesaj", medya_id, mesaj=b["bolum"])
+    kaydi_gonder(f"Yayınlandı: {b['baslik']} (mesaj serisi)")
+
+
 def calistir(tur):
+    if tur == "mesaj":
+        return mesaj_calistir()
+    if tur == "mesaj-deneme":
+        return mesaj_calistir(deneme=sys.argv[2])
     if tur == "sesli":
         return sesli_calistir()
     if tur == "sesli-deneme":
@@ -123,7 +159,7 @@ def calistir(tur):
         print("Reels yayınlandı:", medya_id)
         kaydet(u, "reels", medya_id)
     else:
-        sys.exit("Kullanım: main.py gonderi|reels|sesli|sesli-deneme")
+        sys.exit("Kullanım: main.py gonderi|reels|sesli|sesli-deneme|mesaj|mesaj-deneme <bölüm>")
     kaydi_gonder(f"Yayınlandı: {u['ad']} ({tur})")
 
 
