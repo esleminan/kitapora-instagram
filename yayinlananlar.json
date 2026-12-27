@@ -170,5 +170,13 @@
   "tur": "gonderi",
   "medya_id": "18364225135174353",
   "tarih": "2026-12-27T06:45:35+00:00"
+ },
+ {
+  "id": "mesaj-03",
+  "ad": "Seni pek beğenmemiştim",
+  "tur": "mesaj",
+  "medya_id": "18126638144048650",
+  "tarih": "2026-12-27T09:26:03+00:00",
+  "mesaj": 3
  }
 ]
