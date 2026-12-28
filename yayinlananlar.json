@@ -214,5 +214,13 @@
   "tur": "gonderi",
   "medya_id": "18030902516930200",
   "tarih": "2026-12-28T07:12:50+00:00"
+ },
+ {
+  "id": "mesaj-04",
+  "ad": "Edebiyat Apartmanı",
+  "tur": "mesaj",
+  "medya_id": "18119639084187670",
+  "tarih": "2026-12-28T09:47:16+00:00",
+  "mesaj": 4
  }
 ]
