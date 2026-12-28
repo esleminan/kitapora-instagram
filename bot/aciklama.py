@@ -74,7 +74,6 @@ def aciklama(u: dict, tema: str = "normal") -> str:
     return "\n\n".join(b for b in [
         bas,
         ozet,
-        detaylar(u),
         YILBASI_TESVIK if tema == "yilbasi" else TESVIK.get(kat, TESVIK["Diğer Kitaplar"]),
         "Yeni üyelere özel: ilk üyelikte %10 indirim, tüm kategorilerde geçerli.",
         "Sipariş için profildeki bağlantıya tıklayın: kitapora.com",
