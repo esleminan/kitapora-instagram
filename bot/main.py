@@ -116,7 +116,29 @@ def mesaj_calistir(deneme=None):
     kaydi_gonder(f"Yayınlandı: {b['baslik']} (mesaj serisi)")
 
 
+def soz_calistir():
+    from soz import siradaki_soz, soz_aciklama, soz_gorseli
+    from urun import yayinlananlar
+
+    MEDYA.mkdir(exist_ok=True)
+    eski_medyayi_sil()
+    kullanilan = {k["id"] for k in yayinlananlar() if k.get("tur") == "soz"}
+    s = siradaki_soz(kullanilan)
+    tema = aktif_tema()
+    print(f"Söz {s['no']}: {s['yazar']} (tema: {tema})")
+    zaman = datetime.now(timezone(timedelta(hours=3))).strftime("%Y%m%d-%H%M")
+    gp = MEDYA / f"{zaman}-soz.jpg"
+    soz_gorseli(s["soz"], s["yazar"], tema).save(gp, quality=92)
+    (g_url,) = yukle([gp], f"Medya: söz {s['no']} ({s['yazar']})")
+    medya_id = instagram.gonderi(g_url, soz_aciklama(s, tema))
+    print("Söz yayınlandı:", medya_id)
+    kaydet({"id": f"soz-{s['no']:02}", "ad": s["yazar"]}, "soz", medya_id)
+    kaydi_gonder(f"Yayınlandı: söz {s['no']} ({s['yazar']})")
+
+
 def calistir(tur):
+    if tur == "soz":
+        return soz_calistir()
     if tur == "mesaj":
         return mesaj_calistir()
     if tur == "mesaj-deneme":
@@ -159,7 +181,7 @@ def calistir(tur):
         print("Reels yayınlandı:", medya_id)
         kaydet(u, "reels", medya_id)
     else:
-        sys.exit("Kullanım: main.py gonderi|reels|sesli|sesli-deneme|mesaj|mesaj-deneme <bölüm>")
+        sys.exit("Kullanım: main.py gonderi|reels|soz|sesli|sesli-deneme|mesaj|mesaj-deneme <bölüm>")
     kaydi_gonder(f"Yayınlandı: {u['ad']} ({tur})")
 
 

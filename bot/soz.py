@@ -1,4 +1,7 @@
 """Kitaplarla ilgili ünlü yazar sözleri için görsel (1080x1350)."""
+import json
+from pathlib import Path
+
 from PIL import Image, ImageDraw
 
 from gorsel import FONT_KALIN, H, W, _genislik, _zemin, font
@@ -78,6 +81,25 @@ def soz_gorseli(soz: str, yazar: str, tema: str = "normal") -> Image.Image:
     f_marka = font(FONT_KALIN, 32)
     d.text((W / 2 - _genislik(d, "kitapora.com", f_marka) / 2, H - 92), "kitapora.com", font=f_marka, fill=vurgu)
     return canvas
+
+
+SOZLER = Path(__file__).resolve().parent / "sozler.json"
+SOZ_ETIKET = "#kitapora #kitapsözleri #okumak #kitap #kitaptavsiyesi"
+
+
+def siradaki_soz(kullanilan: set) -> dict | None:
+    """Daha önce paylaşılmamış ilk söz; hepsi bittiyse en baştan döner."""
+    sozler = json.loads(SOZLER.read_text(encoding="utf-8"))
+    for s in sozler:
+        if f"soz-{s['no']:02}" not in kullanilan:
+            return s
+    return sozler[(len(kullanilan)) % len(sozler)]
+
+
+def soz_aciklama(s: dict, tema: str = "normal") -> str:
+    etiket = SOZ_ETIKET + (" #yeniyil" if tema == "yilbasi" else "")
+    return f"{s['soz']} — {s['yazar']}\n\n{s['soru']} Yorumlarda paylaşın.\n\n{etiket}".replace(
+        "paylaşın. Yorumlarda paylaşın.", "paylaşın.")
 
 
 if __name__ == "__main__":
