@@ -374,5 +374,13 @@
   "tur": "gonderi",
   "medya_id": "17958275586353964",
   "tarih": "2026-12-31T11:40:37+00:00"
+ },
+ {
+  "id": "saatleri-ayarlama-enstitusu-9786258437249",
+  "ad": "Saatleri Ayarlama Enstitüsü",
+  "tur": "sesli",
+  "medya_id": "18135914533693359",
+  "tarih": "2026-12-31T14:43:06+00:00",
+  "sesli": "saatleri-ayarlama-enstitusu"
  }
 ]
